@@ -161,7 +161,7 @@ namespace routApiTest
             string json = JsonConvert.SerializeObject(new
             {
                 type = "SESSION_START",
-                from = targetDeviceName,
+                name = targetDeviceName,
                 to = textBoxReceiverName.Text,
                 accessKey = txtAccessKey.Text,
                 payload = richTextBox2.Text
@@ -226,7 +226,7 @@ namespace routApiTest
             string json = JsonConvert.SerializeObject(new
             {
                 type = "SESSION_START",
-                from = targetDeviceName,
+                name = targetDeviceName,
                 to = "",
                 mode = "SSH_S",
                 accessKey = txtAccessKey.Text,
