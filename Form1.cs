@@ -40,7 +40,8 @@ namespace routApiTest
                 textBoxReceiverName.Text = confg.read("receiverName");
                 textBoxSenderName.Text = confg.read("senderName");
                 targetDeviceName = textBoxSenderName.Text;
-                txtAccessKey.Text = confg.read("key");
+                txtMainAccessKey.Text = confg.read("key");
+                txtTargetAccessKey.Text = txtMainAccessKey.Text;
 
                 appendLog("Initialize complete!\n\n\n");
             }
@@ -68,7 +69,7 @@ namespace routApiTest
             try
             {
                 if (string.IsNullOrWhiteSpace(serverUrl)) throw new Exception("Серверный URL не должен содержать одни пробелы.");
-                protocol = new ProtocolClient(serverUrl, targetDeviceName, txtAccessKey.Text);
+                protocol = new ProtocolClient(serverUrl, targetDeviceName, txtMainAccessKey.Text);
 
                 protocol.OnLog += Protocol_OnLog;
                 protocol.OnMessage += (msg) =>
@@ -79,7 +80,7 @@ namespace routApiTest
                     if (msg.StartsWith("STATUS"))
                     {
                         msg = msg.Remove(0, 7);
-                        appendLog("Статусное сообщение принято: " + msg);
+                        //appendLog("Статусное сообщение принято: " + msg);
 
                         try
                         {
@@ -94,8 +95,9 @@ namespace routApiTest
 
                                 appendLog($"Heartbeat interval set to {aliveInterval / 1000} seconds.");
                             }
-                            else if (msg.StartsWith("INVALID")) appendLog("Server error status: " + msg);
+                            else if (msg.StartsWith("INVALID") || msg.StartsWith("DENIED")) appendLog("Server error status: " + msg);
                             else if (msg.StartsWith("OPERATION_SUCCESS")) appendLog("Серверная операция обработана успешно.");
+                            else if (msg.StartsWith("OPERATION_EXEC")) appendLog("Операция обрабатывается: " + msg.Remove(0, 15));
                         }
                         catch (Exception ex)
                         {
@@ -111,7 +113,7 @@ namespace routApiTest
                             string usrName = msg.Split(':')[0];
                             string messageText = msg.Remove(0, usrName.Length + 1);
 
-                            appendToChat($"\"{messageText}\"");
+                            appendToChat($"{usrName}: \"{messageText}\"");
                         }
                         catch(Exception ex)
                         {
@@ -163,7 +165,7 @@ namespace routApiTest
                 type = "SESSION_START",
                 name = targetDeviceName,
                 to = textBoxReceiverName.Text,
-                accessKey = txtAccessKey.Text,
+                accessKey = txtTargetAccessKey.Text,
                 payload = richTextBox2.Text
             });
 
@@ -208,7 +210,7 @@ namespace routApiTest
                 confg.write("fullURL", textBox1.Text);
                 confg.write("senderName", textBoxSenderName.Text);
                 confg.write("receiverName", textBoxReceiverName.Text);
-                confg.write("key", txtAccessKey.Text);
+                confg.write("key", txtMainAccessKey.Text);
             }
             catch (Exception ex)
             {
@@ -229,13 +231,18 @@ namespace routApiTest
                 name = targetDeviceName,
                 to = "",
                 mode = "SSH_S",
-                accessKey = txtAccessKey.Text,
+                accessKey = txtTargetAccessKey.Text,
                 payload = richTextBox2.Text
             });
 
             richTextBox2.Clear();
             protocol.Send(json);
             appendLog($"Sent SESSION_START with SSH mode('{json}')");
+        }
+
+        private void txtMainAccessKey_TextChanged(object sender, EventArgs e)
+        {
+            txtTargetAccessKey.Text = txtMainAccessKey.Text;
         }
     }
 }

@@ -40,13 +40,15 @@
             this.label3 = new System.Windows.Forms.Label();
             this.textBoxSenderName = new System.Windows.Forms.TextBox();
             this.label4 = new System.Windows.Forms.Label();
-            this.txtAccessKey = new System.Windows.Forms.TextBox();
+            this.txtMainAccessKey = new System.Windows.Forms.TextBox();
             this.label5 = new System.Windows.Forms.Label();
             this.richTextBox2 = new System.Windows.Forms.RichTextBox();
             this.button3 = new System.Windows.Forms.Button();
             this.richTextBox3 = new System.Windows.Forms.RichTextBox();
             this.label6 = new System.Windows.Forms.Label();
             this.button4 = new System.Windows.Forms.Button();
+            this.txtTargetAccessKey = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
             this.SuspendLayout();
             // 
             // richTextBox1
@@ -91,7 +93,7 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(18, 302);
+            this.button2.Location = new System.Drawing.Point(18, 331);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(149, 23);
             this.button2.TabIndex = 4;
@@ -102,7 +104,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(18, 132);
+            this.label2.Location = new System.Drawing.Point(18, 161);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(107, 13);
             this.label2.TabIndex = 5;
@@ -142,25 +144,26 @@
             this.label4.TabIndex = 9;
             this.label4.Text = "Имя устройства отправителя: ";
             // 
-            // txtAccessKey
+            // txtMainAccessKey
             // 
-            this.txtAccessKey.Location = new System.Drawing.Point(103, 95);
-            this.txtAccessKey.Name = "txtAccessKey";
-            this.txtAccessKey.Size = new System.Drawing.Size(108, 20);
-            this.txtAccessKey.TabIndex = 12;
+            this.txtMainAccessKey.Location = new System.Drawing.Point(142, 97);
+            this.txtMainAccessKey.Name = "txtMainAccessKey";
+            this.txtMainAccessKey.Size = new System.Drawing.Size(108, 20);
+            this.txtMainAccessKey.TabIndex = 12;
+            this.txtMainAccessKey.TextChanged += new System.EventHandler(this.txtMainAccessKey_TextChanged);
             // 
             // label5
             // 
             this.label5.AutoSize = true;
             this.label5.Location = new System.Drawing.Point(15, 99);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(82, 13);
+            this.label5.Size = new System.Drawing.Size(126, 13);
             this.label5.TabIndex = 11;
-            this.label5.Text = "Ключ доступа: ";
+            this.label5.Text = "Ключ доступа клиента: ";
             // 
             // richTextBox2
             // 
-            this.richTextBox2.Location = new System.Drawing.Point(18, 148);
+            this.richTextBox2.Location = new System.Drawing.Point(18, 177);
             this.richTextBox2.Name = "richTextBox2";
             this.richTextBox2.Size = new System.Drawing.Size(283, 148);
             this.richTextBox2.TabIndex = 13;
@@ -178,7 +181,7 @@
             // 
             // richTextBox3
             // 
-            this.richTextBox3.Location = new System.Drawing.Point(319, 148);
+            this.richTextBox3.Location = new System.Drawing.Point(319, 177);
             this.richTextBox3.Name = "richTextBox3";
             this.richTextBox3.Size = new System.Drawing.Size(278, 148);
             this.richTextBox3.TabIndex = 18;
@@ -187,7 +190,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(319, 132);
+            this.label6.Location = new System.Drawing.Point(319, 161);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(92, 13);
             this.label6.TabIndex = 19;
@@ -195,7 +198,7 @@
             // 
             // button4
             // 
-            this.button4.Location = new System.Drawing.Point(173, 302);
+            this.button4.Location = new System.Drawing.Point(173, 331);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(122, 40);
             this.button4.TabIndex = 20;
@@ -203,17 +206,35 @@
             this.button4.UseVisualStyleBackColor = true;
             this.button4.Click += new System.EventHandler(this.button4_Click);
             // 
+            // txtTargetAccessKey
+            // 
+            this.txtTargetAccessKey.Location = new System.Drawing.Point(142, 123);
+            this.txtTargetAccessKey.Name = "txtTargetAccessKey";
+            this.txtTargetAccessKey.Size = new System.Drawing.Size(108, 20);
+            this.txtTargetAccessKey.TabIndex = 22;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Location = new System.Drawing.Point(15, 125);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(128, 13);
+            this.label7.TabIndex = 21;
+            this.label7.Text = "Целевой ключ доступа: ";
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1006, 449);
+            this.Controls.Add(this.txtTargetAccessKey);
+            this.Controls.Add(this.label7);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.label6);
             this.Controls.Add(this.richTextBox3);
             this.Controls.Add(this.button3);
             this.Controls.Add(this.richTextBox2);
-            this.Controls.Add(this.txtAccessKey);
+            this.Controls.Add(this.txtMainAccessKey);
             this.Controls.Add(this.label5);
             this.Controls.Add(this.textBoxSenderName);
             this.Controls.Add(this.label4);
@@ -246,13 +267,15 @@
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.TextBox textBoxSenderName;
         private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.TextBox txtAccessKey;
+        private System.Windows.Forms.TextBox txtMainAccessKey;
         private System.Windows.Forms.Label label5;
         private System.Windows.Forms.RichTextBox richTextBox2;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.RichTextBox richTextBox3;
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Button button4;
+        private System.Windows.Forms.TextBox txtTargetAccessKey;
+        private System.Windows.Forms.Label label7;
     }
 }
 
