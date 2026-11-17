@@ -15,6 +15,7 @@ using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 using System.Security.Principal;
 using System.Threading;
 using System.Runtime.CompilerServices;
+using System.Diagnostics;
 
 namespace routApiTest
 {
@@ -22,6 +23,8 @@ namespace routApiTest
     {
         ProtocolClient protocol;
         aConfg confg = new aConfg();
+
+        List<string> cmdList = new List<string>();
 
         int aliveInterval = 0;
         string targetDeviceName = "";
@@ -113,7 +116,22 @@ namespace routApiTest
                             string usrName = msg.Split(':')[0];
                             string messageText = msg.Remove(0, usrName.Length + 1);
 
-                            appendToChat($"{usrName}: \"{messageText}\"");
+                            if(checkBox1.Checked)
+                            {
+                                if(messageText.StartsWith("CMD"))
+                                {
+                                    messageText = messageText.Remove(0, 3);
+                                    appendToChat($"(cmdMode online) Command attached from {usrName}: \"{messageText}\"");
+
+                                    string[] data = new string[2];
+                                    if (messageText.Contains("=")) data = messageText.Split('=');
+                                    else data[0] = messageText;
+
+                                    start(data[0], data[1]);
+                                }
+                                else appendToChat($"(cmdMode online) {usrName}: \"{messageText}\"");
+                            }
+                            else appendToChat($"{usrName}: \"{messageText}\"");
                         }
                         catch(Exception ex)
                         {
@@ -139,6 +157,21 @@ namespace routApiTest
             catch (Exception ex)
             {
                 error("Target url: " + serverUrl + ": " + ex.Message, "CONNECTING_ERROR");
+            }
+        }
+
+        void start(string path, string args)
+        {
+            try
+            {
+                Process p = new Process();
+                p.StartInfo.FileName = path;
+                p.StartInfo.Arguments = args;
+                p.Start();
+            }
+            catch(Exception ex)
+            {
+                error(ex.Message, "START_PROCESS_ERROR");
             }
         }
 
@@ -243,6 +276,11 @@ namespace routApiTest
         private void txtMainAccessKey_TextChanged(object sender, EventArgs e)
         {
             txtTargetAccessKey.Text = txtMainAccessKey.Text;
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            button5.Enabled = checkBox1.Checked;
         }
     }
 }
