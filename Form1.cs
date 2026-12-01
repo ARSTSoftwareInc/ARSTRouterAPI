@@ -77,7 +77,7 @@ namespace routApiTest
                 protocol.OnLog += Protocol_OnLog;
                 protocol.OnMessage += (msg) =>
                 {
-                    if(msg.Length < 50) appendLog($"\n--- Данные с сервера: {msg} ---");
+                    if(msg.Length < 200) appendLog($"\n--- Данные с сервера: {msg} ---");
                     else appendLog($"\n--- Число символов строки данных с сервера: {msg.Length} ---");
 
                     if (msg.StartsWith("STATUS"))
@@ -89,8 +89,7 @@ namespace routApiTest
                         {
                             if (msg.StartsWith("YOU_CONNECTED"))
                             {
-                                string raw = msg.Split(':')[1].Trim();
-                                int ttl = Convert.ToInt32(raw);
+                                int ttl = Convert.ToInt32(msg.Split(':')[1].Trim());
                                 aliveInterval = (ttl - 10) * 1000;
 
                                 keepAliveTimer.Interval = aliveInterval;
