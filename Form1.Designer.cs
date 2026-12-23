@@ -51,6 +51,12 @@
             this.label7 = new System.Windows.Forms.Label();
             this.checkBox1 = new System.Windows.Forms.CheckBox();
             this.button5 = new System.Windows.Forms.Button();
+            this.textBox2 = new System.Windows.Forms.TextBox();
+            this.label8 = new System.Windows.Forms.Label();
+            this.checkBox2 = new System.Windows.Forms.CheckBox();
+            this.checkBox3 = new System.Windows.Forms.CheckBox();
+            this.restartTimer = new System.Windows.Forms.Timer(this.components);
+            this.checkBox4 = new System.Windows.Forms.CheckBox();
             this.SuspendLayout();
             // 
             // richTextBox1
@@ -85,7 +91,7 @@
             // button1
             // 
             this.button1.Enabled = false;
-            this.button1.Location = new System.Drawing.Point(402, 7);
+            this.button1.Location = new System.Drawing.Point(452, 7);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(141, 23);
             this.button1.TabIndex = 3;
@@ -95,7 +101,7 @@
             // 
             // button2
             // 
-            this.button2.Location = new System.Drawing.Point(18, 331);
+            this.button2.Location = new System.Drawing.Point(18, 359);
             this.button2.Name = "button2";
             this.button2.Size = new System.Drawing.Size(149, 23);
             this.button2.TabIndex = 4;
@@ -106,7 +112,7 @@
             // label2
             // 
             this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(18, 161);
+            this.label2.Location = new System.Drawing.Point(18, 189);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(107, 13);
             this.label2.TabIndex = 5;
@@ -114,7 +120,7 @@
             // 
             // textBoxReceiverName
             // 
-            this.textBoxReceiverName.Location = new System.Drawing.Point(173, 46);
+            this.textBoxReceiverName.Location = new System.Drawing.Point(173, 74);
             this.textBoxReceiverName.Name = "textBoxReceiverName";
             this.textBoxReceiverName.Size = new System.Drawing.Size(179, 20);
             this.textBoxReceiverName.TabIndex = 8;
@@ -123,7 +129,7 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Location = new System.Drawing.Point(12, 49);
+            this.label3.Location = new System.Drawing.Point(12, 77);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(155, 13);
             this.label3.TabIndex = 7;
@@ -131,7 +137,7 @@
             // 
             // textBoxSenderName
             // 
-            this.textBoxSenderName.Location = new System.Drawing.Point(173, 69);
+            this.textBoxSenderName.Location = new System.Drawing.Point(173, 97);
             this.textBoxSenderName.Name = "textBoxSenderName";
             this.textBoxSenderName.Size = new System.Drawing.Size(179, 20);
             this.textBoxSenderName.TabIndex = 10;
@@ -140,7 +146,7 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(12, 72);
+            this.label4.Location = new System.Drawing.Point(12, 100);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(162, 13);
             this.label4.TabIndex = 9;
@@ -148,7 +154,7 @@
             // 
             // txtMainAccessKey
             // 
-            this.txtMainAccessKey.Location = new System.Drawing.Point(142, 97);
+            this.txtMainAccessKey.Location = new System.Drawing.Point(142, 125);
             this.txtMainAccessKey.Name = "txtMainAccessKey";
             this.txtMainAccessKey.Size = new System.Drawing.Size(108, 20);
             this.txtMainAccessKey.TabIndex = 12;
@@ -157,7 +163,7 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(15, 99);
+            this.label5.Location = new System.Drawing.Point(15, 127);
             this.label5.Name = "label5";
             this.label5.Size = new System.Drawing.Size(126, 13);
             this.label5.TabIndex = 11;
@@ -165,7 +171,7 @@
             // 
             // richTextBox2
             // 
-            this.richTextBox2.Location = new System.Drawing.Point(18, 177);
+            this.richTextBox2.Location = new System.Drawing.Point(18, 205);
             this.richTextBox2.Name = "richTextBox2";
             this.richTextBox2.Size = new System.Drawing.Size(283, 148);
             this.richTextBox2.TabIndex = 13;
@@ -173,7 +179,8 @@
             // 
             // button3
             // 
-            this.button3.Location = new System.Drawing.Point(402, 36);
+            this.button3.Enabled = false;
+            this.button3.Location = new System.Drawing.Point(452, 36);
             this.button3.Name = "button3";
             this.button3.Size = new System.Drawing.Size(141, 23);
             this.button3.TabIndex = 17;
@@ -183,7 +190,7 @@
             // 
             // richTextBox3
             // 
-            this.richTextBox3.Location = new System.Drawing.Point(319, 177);
+            this.richTextBox3.Location = new System.Drawing.Point(319, 205);
             this.richTextBox3.Name = "richTextBox3";
             this.richTextBox3.Size = new System.Drawing.Size(278, 148);
             this.richTextBox3.TabIndex = 18;
@@ -192,7 +199,7 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(319, 161);
+            this.label6.Location = new System.Drawing.Point(319, 189);
             this.label6.Name = "label6";
             this.label6.Size = new System.Drawing.Size(92, 13);
             this.label6.TabIndex = 19;
@@ -200,7 +207,7 @@
             // 
             // button4
             // 
-            this.button4.Location = new System.Drawing.Point(173, 331);
+            this.button4.Location = new System.Drawing.Point(173, 359);
             this.button4.Name = "button4";
             this.button4.Size = new System.Drawing.Size(122, 40);
             this.button4.TabIndex = 20;
@@ -210,7 +217,7 @@
             // 
             // txtTargetAccessKey
             // 
-            this.txtTargetAccessKey.Location = new System.Drawing.Point(142, 123);
+            this.txtTargetAccessKey.Location = new System.Drawing.Point(142, 151);
             this.txtTargetAccessKey.Name = "txtTargetAccessKey";
             this.txtTargetAccessKey.Size = new System.Drawing.Size(108, 20);
             this.txtTargetAccessKey.TabIndex = 22;
@@ -218,7 +225,7 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(15, 125);
+            this.label7.Location = new System.Drawing.Point(15, 153);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(128, 13);
             this.label7.TabIndex = 21;
@@ -245,11 +252,66 @@
             this.button5.Text = "...";
             this.button5.UseVisualStyleBackColor = true;
             // 
+            // textBox2
+            // 
+            this.textBox2.Location = new System.Drawing.Point(136, 35);
+            this.textBox2.Name = "textBox2";
+            this.textBox2.Size = new System.Drawing.Size(260, 20);
+            this.textBox2.TabIndex = 26;
+            // 
+            // label8
+            // 
+            this.label8.AutoSize = true;
+            this.label8.Location = new System.Drawing.Point(12, 38);
+            this.label8.Name = "label8";
+            this.label8.Size = new System.Drawing.Size(126, 13);
+            this.label8.TabIndex = 25;
+            this.label8.Text = "Дополнительный URL: ";
+            // 
+            // checkBox2
+            // 
+            this.checkBox2.AutoSize = true;
+            this.checkBox2.Location = new System.Drawing.Point(402, 12);
+            this.checkBox2.Name = "checkBox2";
+            this.checkBox2.Size = new System.Drawing.Size(15, 14);
+            this.checkBox2.TabIndex = 27;
+            this.checkBox2.UseVisualStyleBackColor = true;
+            // 
+            // checkBox3
+            // 
+            this.checkBox3.AutoSize = true;
+            this.checkBox3.Location = new System.Drawing.Point(402, 38);
+            this.checkBox3.Name = "checkBox3";
+            this.checkBox3.Size = new System.Drawing.Size(15, 14);
+            this.checkBox3.TabIndex = 28;
+            this.checkBox3.UseVisualStyleBackColor = true;
+            // 
+            // restartTimer
+            // 
+            this.restartTimer.Interval = 600;
+            this.restartTimer.Tick += new System.EventHandler(this.restartTimer_Tick);
+            // 
+            // checkBox4
+            // 
+            this.checkBox4.AutoSize = true;
+            this.checkBox4.Location = new System.Drawing.Point(452, 65);
+            this.checkBox4.Name = "checkBox4";
+            this.checkBox4.Size = new System.Drawing.Size(85, 17);
+            this.checkBox4.TabIndex = 29;
+            this.checkBox4.Text = "Автозапуск";
+            this.checkBox4.UseVisualStyleBackColor = true;
+            this.checkBox4.CheckedChanged += new System.EventHandler(this.checkBox4_CheckedChanged);
+            // 
             // Form1
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(1006, 449);
+            this.Controls.Add(this.checkBox4);
+            this.Controls.Add(this.checkBox3);
+            this.Controls.Add(this.checkBox2);
+            this.Controls.Add(this.textBox2);
+            this.Controls.Add(this.label8);
             this.Controls.Add(this.button5);
             this.Controls.Add(this.checkBox1);
             this.Controls.Add(this.txtTargetAccessKey);
@@ -303,6 +365,12 @@
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.CheckBox checkBox1;
         private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.TextBox textBox2;
+        private System.Windows.Forms.Label label8;
+        private System.Windows.Forms.CheckBox checkBox2;
+        private System.Windows.Forms.CheckBox checkBox3;
+        private System.Windows.Forms.Timer restartTimer;
+        private System.Windows.Forms.CheckBox checkBox4;
     }
 }
 

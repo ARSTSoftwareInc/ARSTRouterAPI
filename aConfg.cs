@@ -1,4 +1,6 @@
-﻿using System;
+﻿// ARSTConfig ver 4.5
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.IO;
@@ -6,18 +8,29 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Security.AccessControl;
 
-namespace ARSTConfig
+namespace ARSTLib
 {
     class aConfg
     {
         public int lastCfgStringIndexOnFile = 0;
         public string path = "";
 
-        public void init(string cfgPath)
+        public void init(string cfgPath, string[] cfgParts = null)
         {
             try
             {
-                if (!File.Exists(cfgPath)) throw new Exception("Config file not found on target location: " + cfgPath);
+                if (!File.Exists(cfgPath))
+                {
+                    if(cfgParts == null) throw new Exception("Config file not found on target location: " + cfgPath);
+                    else
+                    {
+                        Console.WriteLine("aConfg::init(): Warning: could not find config file: " + cfgPath);
+                        Console.WriteLine("aConfg::init(): Info: Creating file: " + cfgPath);
+                        File.WriteAllLines(cfgPath, cfgParts);
+                        Console.WriteLine("aConfg::init(): Info: Default config file created done!");
+                    }
+                }
+
                 path = cfgPath;
             }
             catch(Exception ex)
@@ -28,7 +41,7 @@ namespace ARSTConfig
 
         public string read(string cfgName, string cfgPath = "")
         {
-            string result = "";
+            string confgResName = "";
 
             try
             {
@@ -41,20 +54,20 @@ namespace ARSTConfig
                     string target = content[i];
                     if(target.Contains(cfgName + "="))
                     {
-                        result = target.Replace(cfgName + "=", "");
                         lastCfgStringIndexOnFile = i;
-                        break;
+                        confgResName = cfgName;
+                        return target.Replace(cfgName + "=", "");
                     }
                 }
 
-                if (result == "") throw new Exception($"Target string not found on target file! [cfgName='{cfgName}', cfgPath='{cfgPath}']");
+                if (confgResName == "") throw new Exception($"Target string not found on target file! [cfgName='{cfgName}', cfgPath='{cfgPath}']");
             }
             catch(Exception ex)
             {
                 throw new Exception("ARSTConfig read error: " + ex.ToString());
             }
 
-            return result;
+            return "";
         }
 
         public void write(string cfgName, string data, string cfgPath = "")
@@ -62,23 +75,20 @@ namespace ARSTConfig
             try
             {
                 if (cfgPath == "") cfgPath = path;
-                if (data != "")
+                
+                string res = read(cfgName, cfgPath);
+                string[] content = File.ReadAllLines(cfgPath, Encoding.UTF8);
+
+                for (int i = 0; i < content.Length; i++)
                 {
-                    string[] content = File.ReadAllLines(cfgPath, Encoding.UTF8);
-
-                    for (int i = 0; i < content.Length; i++)
+                    if (content[i].Contains(cfgName + "="))
                     {
-                        string target = content[i];
-                        if (target.Contains(cfgName + "="))
-                        {
-                            content[i] = target.Split('=')[0] + "=" + data;
-                            break;
-                        }
+                        content[i] = cfgName + "=" + data;
+                        break;
                     }
-
-                    File.WriteAllLines(cfgPath, content);
                 }
-                else throw new Exception("No data!");
+
+                File.WriteAllLines(cfgPath, content);
             }
             catch(Exception ex)
             {
